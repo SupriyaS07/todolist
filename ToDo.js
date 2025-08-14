@@ -2,9 +2,19 @@
 const todoinput = document.querySelector(".todo-input");
 const todobutton = document.querySelector(".todo-button");
 const todolist = document.querySelector(".todolist");
+const themeToggle = document.querySelector("#theme-toggle");
+
+// Check for saved theme preference, otherwise use system preference
+const currentTheme = localStorage.getItem('theme') || 
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 //event listeners
 todobutton.addEventListener('click',todo);
 todolist.addEventListener('click',trashit);
+themeToggle.addEventListener('click', toggleTheme);
+
+// Set initial theme
+document.documentElement.setAttribute('data-theme', currentTheme);
+updateThemeIcon(currentTheme);
 //functions
     //adding todo
 function todo(e)
@@ -47,6 +57,22 @@ function trashit(e)
             t.remove();
         })
     }
+    //checked
+
+// Theme toggle functionality
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateThemeIcon(newTheme);
+}
+
+function updateThemeIcon(theme) {
+    const icon = themeToggle.querySelector('ion-icon');
+    icon.setAttribute('name', theme === 'dark' ? 'sunny-outline' : 'moon-outline');
+}
     //checked
     if(item.classList[0]==="checkbtn")
     {
